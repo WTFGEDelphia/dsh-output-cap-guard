@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "输出上限守卫",
+    "description": "声明各模型输出 token 上限，启动时投影到提供方路由，并在「窗口 − 上限 − 余量 ≤ 0」的紧张路由上告警。",
+    "detail": "docs/DETAIL.md"
+  }
+}

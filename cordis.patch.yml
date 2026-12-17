@@ -1,0 +1,8 @@
+- insert:
+    - id: output-cap-guard
+      name: dsh-output-cap-guard
+      config:
+        # Per-route output caps; see README.md for an example and for the
+        # truncation problem this policy prevents.
+        caps: []
+        headroomTokens: 65536
