@@ -11,6 +11,10 @@ Some gateways auto-fill a model's output cap with nearly the whole context windo
 - **Projection** — at activation, each configured cap is written into the profile row that declares its route: the `models[]` entry when the route lists the model, otherwise `modelOverrides` (created when absent). Caps that already match are skipped, so unchanged activations never rewrite the row.
 - **Startup scan** — every registered route is resolved and checked: `contextWindow − effective output cap − headroomTokens ≤ 0` produces a warning naming the route and the numbers. Compaction-basic degrades such routes to window-ratio budgets.
 
+## Compaction span scale
+
+Restoring the pressure budget is only half of the truncation fix. Once repeated compaction pushes the surface near the retained floor, the shadowed span can price below any framed summary, and compaction-basic would fail every turn. With the `compaction-span-scale` change (harness `v0.3.0-rc.3`), compaction-basic yields the retained floor toward half the priced surface and skips a still-degenerate span with one warning instead of failing every turn; `minShadowedSpanTokens` (default `2048`) is the minimum priced span worth summarizing.
+
 ## Configuration
 
 ```yaml

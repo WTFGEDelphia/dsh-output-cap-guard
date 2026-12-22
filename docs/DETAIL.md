@@ -34,6 +34,16 @@ naming the route and the numbers, and compaction-basic degrades that route to
 window-ratio budgets. Routes without a declared context window are skipped.
 The scan runs again whenever the row config changes.
 
+## Compaction span scale
+
+The plugin restores the pressure budget; compaction-basic decides what a compaction
+can shadow. Once repeated compaction pushes the surface near the retained floor, the
+selected span prices below any framed summary, and `compaction-span-scale` (harness
+`v0.3.0-rc.3`) applies instead of failing every turn: the retained floor yields toward
+half the priced surface, and a span that is still degenerate is skipped with one
+warning. `minShadowedSpanTokens` (default `2048`) is the minimum priced span worth
+summarizing.
+
 ## Limitations
 
 - Caps apply only to routes declared by a profile row; an unknown provider
