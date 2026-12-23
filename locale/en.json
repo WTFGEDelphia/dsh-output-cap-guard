@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Output cap guard",
+    "description": "Declares per-model output-token caps, projects them into provider routes at startup, and warns when a route leaves no compaction pressure budget.",
+    "detail": "docs/DETAIL.md"
+  }
+}
