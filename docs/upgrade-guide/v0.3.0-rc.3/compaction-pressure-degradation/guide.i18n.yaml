@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.3.0-rc.3/compaction-pressure-degradation/guide.md
+/:
+  en: 2751643feb5afc55
+  zh: 3dbdf1c578ece54a
+/degraded-compaction-budgets-warn-instead-of-rejecting-routes:
+  en: fe7f4fb507f64c96
+  zh: 7bafe24fe417874e
+/degraded-compaction-budgets-warn-instead-of-rejecting-routes/change:
+  en: e72343fa29f5dd05
+  zh: 01cea4d32e40023b
+/degraded-compaction-budgets-warn-instead-of-rejecting-routes/migration:
+  en: 7529cf645e7ee594
+  zh: 46382098dc7f087a

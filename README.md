@@ -1,42 +1,77 @@
-# dsh-output-cap-guard
+# DeepSeek Harness
 
-Output-cap policy plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): declares per-model output-token caps, projects them into provider routes at startup, and warns about routes that leave no compaction pressure budget.
+English | [中文](README.zh.md)
 
-## Why
+DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
 
-Some gateways auto-fill a model's output cap with nearly the whole context window. Compaction reserves that cap on every request, so `contextWindow − outputCap − headroom ≤ 0` leaves no pressure budget: automatic compaction is skipped, the context fills up, and replies truncate (`turn/end max-tokens`). Pinning a sane output cap restores the pressure budget, and compaction triggers at a healthy watermark instead.
+It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
-## What it does
+Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
 
-- **Projection** — at activation, each configured cap is written into the profile row that declares its route: the `models[]` entry when the route lists the model, otherwise `modelOverrides` (created when absent). Caps that already match are skipped, so unchanged activations never rewrite the row.
-- **Startup scan** — every registered route is resolved and checked: `contextWindow − effective output cap − headroomTokens ≤ 0` produces a warning naming the route and the numbers. Compaction-basic degrades such routes to window-ratio budgets.
+## Developer preview
 
-## Compaction span scale
+DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
 
-Restoring the pressure budget is only half of the truncation fix. Once repeated compaction pushes the surface near the retained floor, the shadowed span can price below any framed summary, and compaction-basic would fail every turn. With the `compaction-span-scale` change (harness `v0.3.0-rc.3`), compaction-basic yields the retained floor toward half the priced surface and skips a still-degenerate span with one warning instead of failing every turn; `minShadowedSpanTokens` (default `2048`) is the minimum priced span worth summarizing.
+Review the [safety notice](SAFETY.md) before running the project.
 
-## Configuration
+## Run
 
-```yaml
-- id: output-cap-guard
-  name: dsh-output-cap-guard
-  config:
-    caps:
-      - provider: qwen4-6530
-        model: qwen4-35b-a3b
-        maxTokens: 32768
-    headroomTokens: 65536
+### Run from `npm`
+
+Install `Node.js`, then run:
+
+```sh
+npx @deepseek-ai/dsh web
 ```
 
-- `caps` — `{ provider, model, maxTokens }` entries. `provider` is the route key inside a provider row's `providers` record (for example `qwen4-6530`); `model` is the exact model id; `maxTokens` is a positive integer.
-- `headroomTokens` — the compaction headroom reserved beside the output cap when checking routes (default `65536`).
+The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
 
-The scan runs again whenever the row config changes. With the example above on a 262,144-token window: `262144 − 32768 − 65536 = 163840` pressure budget, so compaction triggers around the 62% watermark instead of degrading.
+### Run from source
 
-## Install
+To run from a repository checkout:
 
-Install this directory through the plugin manager (Plugins → Add plugin → local directory), or clone it and add it to a DSH profile as a bundle. [docs/DETAIL.md](docs/DETAIL.md) carries the full behavior contract, including the projection priority and the limitations.
+```sh
+git clone https://github.com/deepseek-ai/deepseek-harness.git
+cd deepseek-harness
+pnpm install
+pnpm run build
+pnpm dsh web
+```
+
+`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
+
+## Community and support
+
+- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
+- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
+- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Development
+
+Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
+
+`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
+
+For agents, follow [AGENTS.md](AGENTS.md).
+
+## Citation
+
+```bibtex
+@misc{deepseek-harness2026,
+  title={DeepSeek Harness: Everything is a Plugin},
+  author={DeepSeek-AI},
+  year={2026},
+  publisher={GitHub},
+  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
+}
+```
 
 ## License
 
-MIT
+[MIT](LICENSE)
+
+Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

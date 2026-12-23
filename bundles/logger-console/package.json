@@ -1,0 +1,28 @@
+{
+  "name": "@local/logger-console-bundle",
+  "description": "Console logger bundle: installs the vendored console exporter so ERROR and WARN lines stay visible.",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dependencies": {
+    "@deepseek-ai/cordis-plugin-logger-console": "workspace:~"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

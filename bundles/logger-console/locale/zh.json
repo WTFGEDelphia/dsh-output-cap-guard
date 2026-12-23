@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "控制台日志",
+    "description": "把 harness 日志中的 ERROR / WARN 行写入控制台，让启动与运行期告警在引导日志之外保持可见。",
+    "detail": "docs/DETAIL.md"
+  }
+}

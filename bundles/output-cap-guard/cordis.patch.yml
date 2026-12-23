@@ -1,0 +1,13 @@
+- insert:
+    - id: output-cap-guard
+      name: '@local/output-cap-guard'
+      config:
+        # 输出上限必须给提示词留出空间：qwen4 网关会把上限自动填充成整个上下文窗口，
+        # compaction-basic 把它当作每条请求的预留补全预算，窗口减预算小于等于 0 时
+        # 自动压缩抛 "no pressure budget"，上下文涨满后回答反复被截断。
+        # 32768 使压缩阈值 = 163840，约 62% 水位即触发摘要压缩。
+        caps:
+          - provider: qwen4-6530
+            model: qwen4-35b-a3b
+            maxTokens: 32768
+        headroomTokens: 65536

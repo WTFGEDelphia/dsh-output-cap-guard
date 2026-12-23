@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.3.0-rc.3/compaction-span-scale/guide.md
+/:
+  en: b90a7c672635df75
+  zh: ad0540ab5b2b2066
+/scale-coherent-spans-retained-floors-yield-and-degenerate-spans-skip:
+  en: 4038780a1d970a9b
+  zh: e7f3ce17537110a4
+/scale-coherent-spans-retained-floors-yield-and-degenerate-spans-skip/change:
+  en: bafe8c9333dbf4bf
+  zh: 831f47dcb686ebb8
+/scale-coherent-spans-retained-floors-yield-and-degenerate-spans-skip/migration:
+  en: f30a2d13df183ba3
+  zh: 6647b2c136bfc170

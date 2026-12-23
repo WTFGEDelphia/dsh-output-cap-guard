@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Console logger",
+    "description": "Writes ERROR and WARN lines from the harness logger to the console, so startup and runtime warnings stay visible beyond the boot log.",
+    "detail": "docs/DETAIL.md"
+  }
+}
